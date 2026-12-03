@@ -420,8 +420,8 @@ h1,h2,h3{margin:0}
 .au-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font:500 .7rem/1.25 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#a7b6cb}
 .au-row b{flex:none;font:700 1.2rem/1 var(--f-display);letter-spacing:.04em;color:#edf2fa;font-variant-numeric:tabular-nums}
 .auc-out .track{height:12px}
-.disc{padding:6px 11px;font:700 .95rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#062a1c;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.45);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
-.disc.none{color:#edf2fa;background:#4a5568;box-shadow:none}
+.au-badge{padding:6px 11px;font:700 .95rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#062a1c;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.45);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.au-badge.none{color:#edf2fa;background:#4a5568;box-shadow:none}
 .auc-out .stats dt small{display:block;margin-top:4px;font:400 .72rem/1.35 var(--f-body);letter-spacing:0;text-transform:none;color:#7d8da5}
 .auc-out .stats dd{font-size:1.65rem}
 .auc-out .stats dd.pos{color:#34d399;text-shadow:0 0 16px rgba(52,211,153,.45)}

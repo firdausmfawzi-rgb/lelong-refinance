@@ -248,7 +248,7 @@
       w('au-seg-cost', Math.min(c, Math.max(0, tot - L)) / tot * 100);
       w('au-seg-cash', Math.max(0, cash) / tot * 100);
       var d = V > 0 ? Math.round((V - B) / V * 100) : 0, db = $('au-disc');
-      db.textContent = d > 0 ? fill(T.disc, { p: d }) : T.noDisc; db.className = d > 0 ? 'disc' : 'disc none';
+      db.textContent = d > 0 ? fill(T.disc, { p: d }) : T.noDisc; db.className = d > 0 ? 'au-badge' : 'au-badge none';
       tween($('au-eq'), Math.max(0, V - L), rm);
       tween($('au-cash'), Math.max(0, cash), rm); $('au-cash').className = cash > 0 ? 'pos' : 'neg';
       $('au-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgAuc, { b: rm(B), v: rm(V), l: rm(L), c: rm(Math.max(0, cash)) }));
