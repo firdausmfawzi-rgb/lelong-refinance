@@ -430,3 +430,74 @@ h1,h2,h3{margin:0}
 .auc-note{max-width:none;margin:18px 0;padding:12px 14px;background:var(--surface);border-left:3px solid var(--gold)}
 .auc-links .ic{width:20px;height:20px}
 .auc-links .btn.hl{--bd:var(--gold);color:var(--gold-ink)}
+
+/* === Skyline hero + Find Your Stay look (Jay, 4/12/2026) === */
+/* hero: twilight sky, city skyline with a glowing tower, a huge outlined word behind it */
+.hero{background:radial-gradient(60% 42% at 50% 100%,rgba(255,186,140,.5),transparent 72%),radial-gradient(40% 50% at 90% 0%,rgba(140,120,255,.28),transparent 70%),linear-gradient(180deg,#080b22 0%,#16173f 26%,#33266a 52%,#7a4a8c 74%,#d9868e 92%,#f3b48f 100%);color:#f5f3ff;border-bottom:0}
+.hero::after{background:radial-gradient(50% 45% at 80% 30%,rgba(215,179,92,.10),transparent 70%)}
+.hero canvas{opacity:.55}
+.sky-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky-svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:250px;display:block}
+.sky-word{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:800 clamp(4.5rem,13vw,11rem)/.8 var(--f-display);letter-spacing:.06em;white-space:nowrap;color:rgba(255,255,255,.06);-webkit-text-stroke:1.5px rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:no-preference){.sky-bea{transform-box:fill-box;transform-origin:center;animation:skyBea 3.2s ease-in-out infinite}}
+@keyframes skyBea{0%,100%{opacity:.65;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.hero .wrap{padding-bottom:170px}
+.hero h1{color:#fff;text-shadow:0 4px 30px rgba(10,8,40,.45)}
+.hero h1 .g,:root[data-theme=light] .hero h1 .g{display:block;margin-top:.08em;padding:0 .12em .14em 0;font:400 1.02em/1 'Allura','Brush Script MT',cursive;letter-spacing:0;text-transform:none;background:linear-gradient(95deg,#ffe6b8,#f6b98c 45%,#f3d778);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(255,150,110,.35))}
+.hero .lead{color:#fff}
+.hero .sub{color:rgba(236,232,255,.84)}
+.hero .kicker{color:#f3d778}
+.hero .trust li{color:#f1eefc}.hero .trust .ic{color:#f3d778}
+.hero .btn-ghost{color:#fff;--bd:rgba(255,255,255,.38);--bb:rgba(255,255,255,.1)}
+.hero .btn-ghost:hover::before{--bb:rgba(255,255,255,.18)}
+/* the three topics as one white pill with a round button (Find Your Stay search bar) */
+.factors{display:flex;align-items:stretch;gap:0;max-width:600px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 24px 50px -22px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.4)}
+.factors li{flex:1 1 0;min-width:0;position:relative}
+.factors li+li:not(.go)::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:#e6e1ee}
+.factors a{clip-path:none;border:0;background:none;border-radius:999px;padding:9px 16px 10px;color:#1b1838;transition:background .2s}
+.factors a:hover{background:#f4f0fa;transform:none}
+.factors span{color:#9a96ad}
+.factors b{margin-top:4px;font-size:clamp(1.1rem,3.6vw,1.35rem);color:#1b1838}
+.factors small{margin-top:3px;font-size:.72rem;color:#6d6984}
+.factors .go{flex:0 0 auto;display:flex;align-items:center}
+.factors .go a{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;background:#14122e;color:#f3d778;box-shadow:0 10px 22px -8px rgba(20,18,46,.7);transition:transform .2s,background .2s}
+.factors .go a:hover{background:#26225a;transform:scale(1.05)}
+.factors .go .ic{width:24px;height:24px}
+@media(max-width:600px){.factors{border-radius:26px}.factors small{display:none}.factors a{padding:9px 10px 10px}.factors .go a{width:50px;height:50px}}
+/* the avatar: a rounded photo card, a little tilted, with the equity card floating on it */
+.stage{clip-path:none;border-radius:30px;transform:rotate(1.6deg);box-shadow:0 40px 80px -34px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.08)}
+.stage .grid-bg{border-radius:inherit}
+.stage .tag{border-radius:999px}
+.mini{clip-path:none;border:0;border-radius:18px;background:rgba(255,255,255,.97);transform:rotate(-3deg);box-shadow:0 26px 50px -18px rgba(0,0,0,.6)}
+.mini b{color:#8a6610}
+.mini .row{color:#6b7280}
+.mini .row span+span{color:#14122e}
+.mini .bar{background:#eceef3;border-radius:99px;overflow:hidden}
+.mini .row.cash{border-top-color:#ead9a8}
+.mini .row.cash span{color:#8a6610}
+.mini .row.cash span+span{color:#13804a}
+.mini small{color:#8b93a3}
+@media(max-width:959px){.hero .wrap{padding-bottom:120px}.sky-svg{height:170px}.sky-word{bottom:16px;font-size:18vw}}
+/* rounded, soft cards instead of cut corners */
+.cut{clip-path:none;border-radius:24px;overflow:hidden}
+.card,.ledger,.calc,.auc,.docs,.faq details{box-shadow:0 1px 2px rgba(0,0,0,.12),0 26px 50px -32px rgba(0,0,0,.75)}
+:root[data-theme=light] .card,:root[data-theme=light] .ledger,:root[data-theme=light] .calc,:root[data-theme=light] .auc,:root[data-theme=light] .docs,:root[data-theme=light] .faq details{box-shadow:0 1px 2px rgba(20,20,60,.06),0 22px 44px -28px rgba(30,24,80,.32)}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+@media(hover:hover){.card:hover{transform:translateY(-4px)}}
+.card::before{left:24px;border-radius:0 0 3px 3px}
+.faq details{border-radius:18px;overflow:hidden}
+.contact{border-radius:28px}
+/* pills: buttons, tabs, inputs, the topic rail */
+.btn::before{inset:0;transform:none;border-radius:999px}
+.tab,.calc .tab[aria-selected=true]{clip-path:none;border-radius:999px}
+.field .in{border-radius:999px;overflow:hidden}
+.rail a{border-radius:999px}
+.au-badge{clip-path:none;border-radius:999px}
+/* soft rounded icon tiles */
+.mono{clip-path:none;border-radius:12px}
+.ico,.as-i{clip-path:none;border-radius:14px}
+.hb,.warn-list .x,.tip .x,.steps .n{clip-path:none;border-radius:50%}
+.emblem{clip-path:none;border-radius:28px}
+.sarah{clip-path:none;border-radius:24px}
+.presets button,.ptypes li,.auto,.doc-tabs button,.chip{border-radius:999px}
+.ptypes li{padding-inline:16px}
