@@ -284,10 +284,13 @@ h1,h2,h3{margin:0}
 
 /* contact (always dark) */
 .contact{position:relative;display:grid;gap:22px;padding:28px 22px;color:#edf2fa;background:radial-gradient(70% 90% at 100% 0%,rgba(215,179,92,.18),transparent 60%),linear-gradient(160deg,#0f1f3d,#060c18);border:1px solid rgba(215,179,92,.45)}
-@media(min-width:900px){.contact{grid-template-columns:150px 1fr;align-items:center;padding:42px 44px}}
+@media(min-width:900px){.contact{grid-template-columns:220px 1fr;align-items:center;padding:42px 44px}}
 .emblem{display:grid;place-items:center;width:110px;height:110px;color:#0b1730;background:linear-gradient(145deg,#f3d778,#c9992f);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 @media(min-width:900px){.emblem{width:150px;height:150px}}
 .emblem svg{width:46%;height:46%}
+.sarah{margin:0;width:180px;aspect-ratio:320/399;overflow:hidden;background:#0d4a57;border:1px solid rgba(215,179,92,.55);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.sarah img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.sarah{width:220px}}
 .contact .who{margin:0;font:500 .74rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#f3d778}
 .contact h2{margin:8px 0 10px;font:800 clamp(2.2rem,7vw,3.4rem)/.95 var(--f-display);text-transform:uppercase}
 .contact p{color:#c3cede;max-width:40em}
