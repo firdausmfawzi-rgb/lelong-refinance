@@ -19,13 +19,12 @@
       per: '/bulan', months: 'bulan',
       save: 'Jimat ansuran', more: 'Ansuran naik',
       intSave: 'Jimat {x}', intMore: 'Naik {x}',
-      be: '≈ {n} bulan', beNone: 'Tiada',
-      ok: 'Ansuran turun dan jumlah faedah pun turun. Seterusnya: semak kos sebenar dan tempoh lock-in pinjaman lama.',
-      slow: 'Ada penjimatan, tetapi kos ambil kira-kira {n} bulan untuk pulang. Berbaloi jika anda simpan rumah lebih lama daripada itu.',
-      longer: 'Ansuran turun, tetapi jumlah faedah naik {x} kerana tempoh lebih panjang.',
-      bad: 'Dengan angka ini ansuran tidak turun. Cuba kadar atau tempoh lain, atau tanya Sarah.',
-      cashOk: 'Anggaran kasar sebelum penilaian bank. Nilai penilaian boleh berbeza daripada harga pasaran, dan kelayakan bergantung pada pendapatan anda (DSR).',
-      noCash: 'Tiada tunai dengan angka ini: baki pinjaman dan kos melebihi had margin.',
+      beNone: 'Tiada',
+      ok: 'Bagus! Ansuran turun dan jumlah faedah pun turun. Langkah seterusnya: tanya Sarah kos sebenar dan semak sama ada pinjaman lama masih dalam lock-in.',
+      longer: 'Ansuran turun, tapi sebab tempoh lebih panjang, jumlah faedah yang anda bayar naik {x}.',
+      bad: 'Dengan angka ni, ansuran tak turun. Cuba kadar atau tempoh lain, atau tanya Sarah.',
+      cashOk: 'Ini anggaran kasar sebelum bank nilai rumah. Nilai bank boleh lain daripada harga pasaran, dan berapa anda layak ikut pendapatan anda (DSR).',
+      noCash: 'Dengan angka ni tak ada tunai: baki pinjaman dah lebih daripada had yang bank boleh pinjamkan.',
       msgSave: 'Salam Sarah, saya dah kira refinance di refinance.lelongbidgroup.com:\n- Baki pinjaman: {b}\n- Kadar sekarang: {r1}%, baki {n1} tahun\n- Kadar sasaran: {r2}%, {n2} tahun\n- Anggaran beza ansuran: {d}/bulan\nBoleh bantu semak? Kod: ' + CODE,
       msgCash: 'Salam Sarah, saya nak semak refinance untuk keluarkan tunai (kiraan di refinance.lelongbidgroup.com):\n- Nilai rumah: {mv}\n- Baki pinjaman: {b}\n- Margin: {m}%\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       done: '{a} daripada {b} siap',
@@ -37,13 +36,12 @@
       per: '/month', months: 'months',
       save: 'Monthly saving', more: 'Instalment goes up',
       intSave: 'Save {x}', intMore: 'Up {x}',
-      be: '≈ {n} months', beNone: 'None',
-      ok: 'Your instalment and total interest both go down. Next: check the real costs and the old loan\'s lock-in period.',
-      slow: 'There is a saving, but the costs take about {n} months to pay back. Worth it if you keep the house longer than that.',
-      longer: 'Your instalment goes down, but total interest goes up by {x} because the tenure is longer.',
-      bad: 'With these numbers the instalment does not go down. Try another rate or tenure, or ask Sarah.',
-      cashOk: 'A rough estimate before the bank\'s valuation. The valuation can differ from the market price, and eligibility depends on your income (DSR).',
-      noCash: 'No cash with these numbers: the loan balance and costs are above the margin limit.',
+      beNone: 'None',
+      ok: 'Nice! Your instalment and total interest both go down. Next step: ask Sarah for the real costs and check whether the old loan is still in its lock-in.',
+      longer: 'Your instalment goes down, but because the loan is longer, the total interest you pay goes up by {x}.',
+      bad: 'With these numbers, the instalment doesn\'t go down. Try another rate or loan length, or ask Sarah.',
+      cashOk: 'A rough estimate before the bank values the home. The bank\'s value can differ from the market price, and how much you qualify for depends on your income (DSR).',
+      noCash: 'No cash with these numbers: the loan balance is already above what the bank will lend.',
       msgSave: 'Hi Sarah, I did a refinance calculation on refinance.lelongbidgroup.com:\n- Loan balance: {b}\n- Current rate: {r1}%, {n1} years left\n- Target rate: {r2}%, {n2} years\n- Estimated difference: {d}/month\nCould you help me check? Code: ' + CODE,
       msgCash: 'Hi Sarah, I\'d like to check a cash-out refinance (calculated on refinance.lelongbidgroup.com):\n- House value: {mv}\n- Loan balance: {b}\n- Margin: {m}%\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       done: '{a} of {b} done',
@@ -112,10 +110,6 @@
     if (n <= 0 || P <= 0) return 0;
     return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
   }
-  // Rough refinance cost: stamp duty 0.5% of the new loan + legal fee on the loan scale (1.25% of the first RM500k,
-  // 1% above, at least RM500) + RM1,000 for valuation and disbursements. Shown as an estimate the user can overwrite.
-  function legal(L) { return Math.max(500, Math.min(L, 5e5) * 0.0125 + Math.max(0, L - 5e5) * 0.01); }
-  function estCost(L) { return L > 0 ? Math.round((L * 0.005 + legal(L) + 1000) / 100) * 100 : 0; }
 
   function tween(el, to, show) {
     if (!el) return;
@@ -154,19 +148,12 @@
     this.f = fields; this.mode = pan.getAttribute('data-mode'); this.p = pan.id.slice(-1);
   }
   Panel.prototype.v = function (k) { return this.f[k] ? this.f[k].get() : 0; };
-  Panel.prototype.autoCost = function (loan) {
-    var c = this.f.cost; if (!c) return 0;
-    if (c.isAuto) c.set(estCost(loan));
-    return c.get();
-  };
   Panel.prototype.calc = function () {
     var p = this.p, el = function (id) { return $(p + '-' + id); }, verdict = el('verdict'), wa = el('wa');
     if (this.mode === 'save') {
       var B = this.v('bal'), r1 = this.v('r1'), n1 = this.v('n1'), r2 = this.v('r2'), n2 = this.v('n2');
-      var cost = this.autoCost(B);
       var oldP = pmt(B, r1, n1), newP = pmt(B, r2, n2), diff = oldP - newP;
       var intOld = oldP * Math.round(n1 * 12) - B, intNew = newP * Math.round(n2 * 12) - B, intSave = intOld - intNew;
-      var be = diff > 0 ? Math.ceil(cost / diff) : 0;
       var big = el('big'); big.parentNode.classList.toggle('neg', diff < 0);
       el('label').textContent = diff < 0 ? T.more : T.save;
       tween(big, Math.abs(diff), rm);
@@ -174,26 +161,24 @@
       var mx = Math.max(oldP, newP) || 1;
       el('bar-old').style.width = (oldP / mx * 100).toFixed(1) + '%';
       el('bar-new').style.width = (newP / mx * 100).toFixed(1) + '%';
-      el('be').textContent = diff > 0 ? fill(T.be, { n: fmt.format(be) }) : T.beNone;
+      el('yr').textContent = diff > 0 ? rm(diff * 12) : T.beNone;
       var ii = el('int'); ii.textContent = fill(intSave >= 0 ? T.intSave : T.intMore, { x: rm(Math.abs(intSave)) });
       ii.className = intSave >= 0 ? 'pos' : 'neg';
       peek(el, diff < 0 ? T.more : T.save, rm(Math.abs(diff)) + T.per, diff < 0 ? 'neg' : '');
       if (diff <= 0) { verdict.className = 'verdict bad'; verdict.textContent = T.bad; }
       else if (intSave < 0) { verdict.className = 'verdict warn'; verdict.textContent = fill(T.longer, { x: rm(-intSave) }); }
-      else if (be > 48) { verdict.className = 'verdict warn'; verdict.textContent = fill(T.slow, { n: fmt.format(be) }); }
       else { verdict.className = 'verdict ok'; verdict.textContent = T.ok; }
       wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgSave, {
         b: rm(B), r1: r1.toFixed(2), n1: n1, r2: r2.toFixed(2), n2: n2, d: rm(diff)
       }));
     } else {
       var MV = this.v('mv'), m = this.v('m'), Bc = this.v('bal'), rr = this.v('r2'), nn = this.v('n2');
-      var loan = MV * m / 100, c = this.autoCost(loan), cash = loan - Bc - c, np = pmt(loan, rr, nn);
+      var loan = MV * m / 100, cash = loan - Bc, np = pmt(loan, rr, nn);
       var bigc = el('big'); bigc.parentNode.classList.toggle('neg', cash < 0);
       tween(bigc, Math.max(0, cash), rm);
-      tween(el('loan'), loan, rm); tween(el('pmt'), np, rm); tween(el('cost'), c, rm);
-      var tot = Math.max(loan, Bc + c) || 1;
+      tween(el('loan'), loan, rm); tween(el('pmt'), np, rm); tween(el('eq'), Math.max(0, MV - Bc), rm);
+      var tot = Math.max(loan, Bc) || 1;
       el('seg-bal').style.width = (Math.min(Bc, tot) / tot * 100).toFixed(1) + '%';
-      el('seg-cost').style.width = (Math.min(c, Math.max(0, tot - Bc)) / tot * 100).toFixed(1) + '%';
       el('seg-cash').style.width = (Math.max(0, cash) / tot * 100).toFixed(1) + '%';
       peek(el, null, rm(Math.max(0, cash)), cash > 0 ? 'gold' : 'neg');
       // hero equity card follows the cash calculator
@@ -240,12 +225,11 @@
     function v(k) { var x = parseFloat(F[k].value); return isNaN(x) ? 0 : x; }
     function w(id, x) { $(id).style.width = x.toFixed(1) + '%'; }
     function calc() {
-      var B = v('buy'), V = v('val'), L = v('bal'), loan = V * 0.8, c = estCost(loan), cash = loan - L - c, mx = Math.max(B, V) || 1;
+      var B = v('buy'), V = v('val'), L = v('bal'), loan = V * 0.8, cash = loan - L, mx = Math.max(B, V) || 1;
       $('au-o-buy').textContent = rm(B); $('au-o-val').textContent = rm(V); $('au-o-loan').textContent = rm(loan);
       w('au-bar-buy', B / mx * 100); w('au-bar-val', V / mx * 100);
-      var tot = Math.max(loan, L + c) || 1;
+      var tot = Math.max(loan, L) || 1;
       w('au-seg-bal', Math.min(L, tot) / tot * 100);
-      w('au-seg-cost', Math.min(c, Math.max(0, tot - L)) / tot * 100);
       w('au-seg-cash', Math.max(0, cash) / tot * 100);
       var d = V > 0 ? Math.round((V - B) / V * 100) : 0, db = $('au-disc');
       db.textContent = d > 0 ? fill(T.disc, { p: d }) : T.noDisc; db.className = d > 0 ? 'au-badge' : 'au-badge none';

@@ -535,3 +535,13 @@ h1,h2,h3{margin:0}
   .auto{min-height:34px;padding-inline:12px}
   .field input[type=range]{height:28px}
 }
+/* "don't worry about costs" note in place of the cost fields (Jay 4/12/2026) */
+.cost-note{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(52,211,153,.4);border-radius:20px;background:linear-gradient(150deg,rgba(52,211,153,.12),rgba(52,211,153,.03))}
+.cost-note .cn-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#062a1c;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.35)}
+.cost-note .cn-i svg{width:22px;height:22px}
+.cost-note>div{min-width:0}
+.cost-note b{display:block;font:800 1.15rem/1.15 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--fg)}
+.cost-note p{margin:6px 0 10px;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.cost-note a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;color:#fff;background:linear-gradient(100deg,#27b866,#178a4a)}
+.cost-note a .ic{width:18px;height:18px}
+.sec-head p a{color:var(--gold-ink);font-weight:700}

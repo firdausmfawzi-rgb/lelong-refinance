@@ -18,7 +18,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Allura&display=swap">
-<link rel="stylesheet" href="../assets/refi.css?v=20261204e">
+<link rel="stylesheet" href="../assets/refi.css?v=20261204g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +50,7 @@
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 
-<p class="stripe">Home refinance guide · Calculate first, decide later</p>
+<p class="stripe">Home refinance guide · Do the maths first, decide later</p>
 
 <header class="top">
   <div class="wrap">
@@ -72,18 +72,18 @@
     <div>
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Home refinancing · Malaysia</p>
       <h1 id="h1"><span>Refinance</span> <span class="g">your home?</span></h1>
-      <p class="lead">Pay less each month or cash out.</p>
-      <p class="sub">Work out your numbers in 30 seconds. Sarah from Team Mortgage Jay checks them with the banks for you, with no commitment.</p>
+      <p class="lead">Pay less each month, or take cash out of your home.</p>
+      <p class="sub">Refinancing means swapping your home loan for a new one, often with another bank, that suits you better. Do the maths in 30 seconds, then Sarah from Team Mortgage Jay checks it with the banks. No strings attached.</p>
       <ul class="factors">
-        <li><a href="#calculator" data-tab="tab-a"><span>01</span><b>Save</b><small>A lower monthly instalment</small></a></li>
-        <li><a href="#calculator" data-tab="tab-b"><span>02</span><b>Cash</b><small>Take out your home equity</small></a></li>
-        <li><a href="#costs"><span>03</span><b>Costs</b><small>When they pay back</small></a></li>
+        <li><a href="#calculator" data-tab="tab-a"><span>01</span><b>Save</b><small>Pay less every month</small></a></li>
+        <li><a href="#calculator" data-tab="tab-b"><span>02</span><b>Cash</b><small>Turn home value into cash</small></a></li>
+        <li><a href="#costs"><span>03</span><b>Costs</b><small>Can go into the loan</small></a></li>
       <li class="go"><a href="#calculator" aria-label="Calculate now"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></a></li></ul>
       <div class="cta-row">
         <a class="btn btn-gold" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate now</a>
         <a class="btn btn-ghost" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
       </div>
-      <ul class="trust" aria-label="Why talk to us"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>First check, no commitment</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Conventional &amp; Islamic</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg><span>Compare bank offers</span></li></ul>
+      <ul class="trust" aria-label="Why talk to us"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Check first, no strings</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Conventional &amp; Islamic</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg><span>Sarah compares bank offers</span></li></ul>
     </div>
     <div class="stage">
       <div class="grid-bg" aria-hidden="true"></div>
@@ -96,7 +96,7 @@
         <div class="row"><span>Home value</span><span id="m-mv">RM0</span></div><div class="bar"><i style="--w:100%"></i></div>
         <div class="row"><span>Loan balance</span><span id="m-bal">RM0</span></div><div class="bar"><i class="old" id="m-bar-bal" style="--w:50%"></i></div>
         <div class="row cash"><span>Estimated cash</span><span id="m-cash">RM0</span></div>
-        <small>Follows the calculator below.</small>
+        <small>Numbers follow the calculator below.</small>
       </div>
     </div>
   </div>
@@ -116,7 +116,7 @@
 <section class="sec" id="calculator" aria-labelledby="t2">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">01</span><h2 id="t2">Refinance calculator</h2><span class="line" aria-hidden="true"></span>
-      <p>The starting numbers are examples. Put in your own.</p></div>
+      <p>The numbers already there are just examples. Change them to yours and the result shows straight away.</p></div>
     <div class="calc cut rv">
       <div class="tabs" role="tablist" aria-label="Type of calculation" id="calc-tabs">
         <button class="tab" role="tab" type="button" id="tab-a" aria-selected="false" aria-controls="pan-a" tabindex="-1">Lower instalment</button>
@@ -128,21 +128,19 @@
           <div class="field" data-k="bal"><div class="lab"><label for="a-in-bal">Current loan balance</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="a-in-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></div>
             <input type="range" min="50000" max="2000000" step="5000" value="350000" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="r1"><div class="lab"><label for="a-in-r1">Current rate (% a year)</label></div>
+          <div class="field" data-k="r1"><div class="lab"><label for="a-in-r1">Current interest rate (% a year)</label></div>
             <div class="in"><input id="a-in-r1" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4.6"><span aria-hidden="true">%</span></div>
             <input type="range" min="2" max="8" step="0.05" value="4.6" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="n1"><div class="lab"><label for="a-in-n1">Years left</label></div>
+          <div class="field" data-k="n1"><div class="lab"><label for="a-in-n1">How many years left</label></div>
             <div class="in"><input id="a-in-n1" type="number" inputmode="numeric" min="5" max="35" step="1" value="25"><span aria-hidden="true">years</span></div>
             <input type="range" min="5" max="35" step="1" value="25" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="r2"><div class="lab"><label for="a-in-r2">New rate (% a year)</label></div>
+          <div class="field" data-k="r2"><div class="lab"><label for="a-in-r2">New interest rate (% a year)</label></div>
             <div class="in"><input id="a-in-r2" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4"><span aria-hidden="true">%</span></div>
             <input type="range" min="2" max="8" step="0.05" value="4" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="n2"><div class="lab"><label for="a-in-n2">New tenure</label></div>
+          <div class="field" data-k="n2"><div class="lab"><label for="a-in-n2">New loan length</label></div>
             <div class="in"><input id="a-in-n2" type="number" inputmode="numeric" min="5" max="35" step="1" value="25"><span aria-hidden="true">years</span></div>
             <input type="range" min="5" max="35" step="1" value="25" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="cost"><div class="lab"><label for="a-in-cost">Estimated refinance cost</label><button class="auto" type="button" aria-pressed="true">Auto</button></div>
-            <div class="in"><span aria-hidden="true">RM</span><input id="a-in-cost" type="number" inputmode="numeric" min="0" max="100000" step="100" value="7100"></div>
-            <p class="hint">Auto: 0.5% stamp duty + legal fee (scale) + RM1,000 for valuation and other items. Change it if you have a quote or a lock-in penalty.</p></div>
+          <div class="cost-note full"><span class="cn-i" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Refinance costs? Don't worry.</b><p>All refinance costs can be rolled into the loan. You only pay them if the bank approves the refinance and you say yes.</p><a href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20know%20the%20real%20cost%20of%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Want the real cost? WhatsApp Sarah</a></div></div>
           <div class="peek" aria-hidden="true"><span id="a-peek-l">Monthly saving</span><b id="a-peek">RM0</b></div>
         </form>
         <div class="board">
@@ -153,37 +151,35 @@
             <div class="cmp-row"><span>New instalment</span><b id="a-new">RM0</b></div><div class="track"><i class="g" id="a-bar-new"></i></div>
           </div>
           <dl class="stats">
-            <div><dt>Costs paid back in</dt><dd id="a-be">-</dd></div>
-            <div><dt>Total interest difference</dt><dd id="a-int">-</dd></div>
+            <div><dt>Saving per year</dt><dd id="a-yr">-</dd></div>
+            <div><dt>Interest difference over the loan</dt><dd id="a-int">-</dd></div>
           </dl>
           <p class="verdict" id="a-verdict" aria-live="polite"></p>
           <a class="btn btn-wa wide" id="a-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Send this to Sarah</a>
-          <p class="fine">Estimate only. Rates, margin and approval are subject to the bank.</p>
+          <p class="fine">Just an estimate. The bank decides the real rate, margin and approval.</p>
         </div>
       </div>
 
       <div class="pan" role="tabpanel" id="pan-b" aria-labelledby="tab-b" data-mode="cash">
         <form class="form" novalidate onsubmit="return false">
-          <div class="field" data-k="mv"><div class="lab"><label for="b-in-mv">Market value of the house</label></div>
+          <div class="field" data-k="mv"><div class="lab"><label for="b-in-mv">What your home is worth today</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="b-in-mv" type="number" inputmode="numeric" min="100000" max="3000000" step="10000" value="500000"></div>
             <input type="range" min="100000" max="3000000" step="10000" value="500000" tabindex="-1" aria-hidden="true">
             <div class="presets" role="group" aria-label="Example home values"><button type="button" data-v="300000">RM300k</button><button type="button" data-v="500000">RM500k</button><button type="button" data-v="800000">RM800k</button><button type="button" data-v="1200000">RM1.2m</button></div></div>
           <div class="field" data-k="m"><div class="lab"><label for="b-in-m">Financing margin</label></div>
             <div class="in"><input id="b-in-m" type="number" inputmode="numeric" min="50" max="90" step="5" value="80"><span aria-hidden="true">%</span></div>
             <input type="range" min="50" max="90" step="5" value="80" tabindex="-1" aria-hidden="true">
-            <p class="hint">The share of the house value the bank is willing to finance. It depends on the bank, your profile and the type of property.</p></div>
+            <p class="hint">How much of the home's value the bank will lend. Example: a RM500k home at an 80% margin means a loan of up to RM400k.</p></div>
           <div class="field" data-k="bal"><div class="lab"><label for="b-in-bal">Current loan balance</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="b-in-bal" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="250000"></div>
             <input type="range" min="0" max="2000000" step="5000" value="250000" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="r2"><div class="lab"><label for="b-in-r2">New rate (% a year)</label></div>
+          <div class="field" data-k="r2"><div class="lab"><label for="b-in-r2">New interest rate (% a year)</label></div>
             <div class="in"><input id="b-in-r2" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4"><span aria-hidden="true">%</span></div>
             <input type="range" min="2" max="8" step="0.05" value="4" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="n2"><div class="lab"><label for="b-in-n2">New tenure</label></div>
+          <div class="field" data-k="n2"><div class="lab"><label for="b-in-n2">New loan length</label></div>
             <div class="in"><input id="b-in-n2" type="number" inputmode="numeric" min="5" max="35" step="1" value="30"><span aria-hidden="true">years</span></div>
             <input type="range" min="5" max="35" step="1" value="30" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="cost"><div class="lab"><label for="b-in-cost">Estimated refinance cost</label><button class="auto" type="button" aria-pressed="true">Auto</button></div>
-            <div class="in"><span aria-hidden="true">RM</span><input id="b-in-cost" type="number" inputmode="numeric" min="0" max="100000" step="100" value="8000"></div>
-            <p class="hint">Auto is worked out from the new loan. Change it if you have a quote.</p></div>
+          <div class="cost-note full"><span class="cn-i" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Refinance costs? Don't worry.</b><p>All refinance costs can be rolled into the loan. You only pay them if the bank approves the refinance and you say yes.</p><a href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20know%20the%20real%20cost%20of%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Want the real cost? WhatsApp Sarah</a></div></div>
           <div class="peek" aria-hidden="true"><span>Estimated cash</span><b id="b-peek">RM0</b></div>
         </form>
         <div class="board">
@@ -191,20 +187,20 @@
           <p class="big gold"><span id="b-big">RM0</span></p>
           <div class="cmp">
             <div class="cmp-row"><span>New loan</span><b id="b-loan">RM0</b></div>
-            <div class="track"><i class="k" id="b-seg-bal"></i><i id="b-seg-cost"></i><i class="c" id="b-seg-cash"></i></div>
-            <ul class="legend"><li style="--c:#7d8da5">Pays off the old loan</li><li style="--c:#ff5a66">Costs</li><li style="--c:#34d399">Cash to you</li></ul>
+            <div class="track"><i class="k" id="b-seg-bal"></i><i class="c" id="b-seg-cash"></i></div>
+            <ul class="legend"><li style="--c:#7d8da5">Pays off the old loan</li><li style="--c:#34d399">Cash to you</li></ul>
           </div>
           <dl class="stats">
             <div><dt>New instalment</dt><dd id="b-pmt">-</dd></div>
-            <div><dt>Costs (estimate)</dt><dd id="b-cost">-</dd></div>
+            <div><dt>Home equity</dt><dd id="b-eq">-</dd></div>
           </dl>
           <p class="verdict" id="b-verdict" aria-live="polite"></p>
           <a class="btn btn-wa wide" id="b-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Send this to Sarah</a>
-          <p class="fine">Estimate only. The valuation, margin and approval are subject to the bank.</p>
+          <p class="fine">Just an estimate. The real home value comes from the bank's valuation, and the bank decides the margin and approval.</p>
         </div>
       </div>
     </div>
-    <p class="calc-foot">The calculation runs in your browser only. No numbers are sent anywhere unless you press a WhatsApp button yourself.</p>
+    <p class="calc-foot">Don't worry, the maths happens on your own phone or computer. Nothing is sent anywhere unless you tap a WhatsApp button yourself.</p>
   </div>
 </section>
 
@@ -213,8 +209,8 @@
     <div class="sec-head rv"><span class="n">02</span><h2 id="t3">Is it right for you?</h2><span class="line" aria-hidden="true"></span></div>
     <ul class="ptypes rv" aria-label="Property types"><li><svg class="ic" aria-hidden="true"><use href="#i-condo"/></svg><span>Condo &amp; apartment</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-terrace"/></svg><span>Terrace house</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-villa"/></svg><span>Semi-D &amp; bungalow</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg><span>Auction home</span></li></ul>
     <div class="grid3 fit">
-      <article class="card cut rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Worth it if</h3><ul class="ticks"><li>Your current loan rate is higher than what banks offer today.</li><li>You want a lower monthly instalment, or to finish paying sooner.</li><li>Your home has gone up in value and you need cash for renovation, a business or a second home.</li><li>You want to combine high-rate credit card or personal loan debt.</li></ul></article>
-      <article class="card cut no rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-pause"/></svg></span>Wait if</h3><ul class="ticks x"><li>Your current loan is still in its lock-in period. The penalty can wipe out the savings.</li><li>You plan to sell the home soon.</li><li>Your loan balance is already small, so the costs outweigh the savings.</li><li>Your CCRIS or CTOS record has problems. Fix your payment record first.</li></ul></article>
+      <article class="card cut rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Worth it if</h3><ul class="ticks"><li>The interest rate on your loan is higher than what banks offer today.</li><li>You want a lower monthly instalment, or to pay off the loan sooner.</li><li>Your home is worth more now, and you need money to renovate, start a business or buy a second home.</li><li>You want to roll high-interest credit card or personal loan debt into one cheaper payment.</li></ul></article>
+      <article class="card cut no rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-pause"/></svg></span>Hold off if</h3><ul class="ticks x"><li>Your old loan is still in its lock-in period (the early years when the bank charges a penalty if you switch). That penalty can eat up all the savings.</li><li>You plan to sell the home soon.</li><li>Your loan balance is already small, so the saving is too small to be worth it.</li><li>Your CCRIS or CTOS record (the debt payment record banks check) has problems. Sort it out first, then apply.</li></ul></article>
     </div>
   </div>
 </section>
@@ -222,12 +218,12 @@
 <section class="sec" id="costs" aria-labelledby="t4">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">03</span><h2 id="t4">Refinance costs</h2><span class="line" aria-hidden="true"></span>
-      <p>The calculator above works out how many months these costs take to pay back.</p></div>
+      <p>There are a few costs when you refinance, but don't worry: they can all go into the loan, and you only pay them if the bank approves the refinance and you say yes. Want the real cost? <a href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20know%20the%20real%20cost%20of%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener">WhatsApp Sarah</a>.</p></div>
     <dl class="ledger cut rv">
-      <div><dt><svg class="li" aria-hidden="true"><use href="#i-stamp"/></svg>Stamp duty</dt><dd><b>0.5%</b> of the new loan amount.</dd></div>
-      <div><dt><svg class="li" aria-hidden="true"><use href="#i-doc"/></svg>Legal &amp; valuation</dt><dd>On the fee scales. Some banks pay or finance them.</dd></div>
-      <div><dt><svg class="li" aria-hidden="true"><use href="#i-lock"/></svg>Lock-in penalty</dt><dd>Only if your current loan is still in its lock-in period. Check your original letter of offer.</dd></div>
-      <div><dt><svg class="li" aria-hidden="true"><use href="#i-shield"/></svg>Insurance</dt><dd>MRTA or MLTA, as the bank requires. It can be financed in the loan.</dd></div>
+      <div><dt><svg class="li" aria-hidden="true"><use href="#i-stamp"/></svg>Stamp duty</dt><dd><b>0.5%</b> of the new loan amount. A government tax on the loan papers.</dd></div>
+      <div><dt><svg class="li" aria-hidden="true"><use href="#i-doc"/></svg>Legal &amp; valuation</dt><dd>Paying the lawyer (handles the papers) and the valuer (values your home). Some banks pay for these, or add them to the loan.</dd></div>
+      <div><dt><svg class="li" aria-hidden="true"><use href="#i-lock"/></svg>Lock-in penalty</dt><dd>Only if your old loan is still in its lock-in period. You'll find the period in the old bank's letter of offer.</dd></div>
+      <div><dt><svg class="li" aria-hidden="true"><use href="#i-shield"/></svg>Insurance</dt><dd>MRTA or MLTA: insurance that pays off the loan if something happens to you. Depends on the bank, and it can go into the loan.</dd></div>
     </dl>
   </div>
 </section>
@@ -235,49 +231,49 @@
 <section class="sec" id="auction" aria-labelledby="t5">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">04</span><h2 id="t5">Bought at auction?</h2><span class="line" aria-hidden="true"></span>
-      <p>Auction homes are usually bought below market value. After the title transfer, a bank can value the home again at today's value, and part of your capital can come back out through a refinance.</p></div>
+      <p>Auction homes are usually cheaper than the market price. Once the home is in your name, a bank can value it again at today's price. If it's worth more, part of the money you put in can come back to you through a refinance.</p></div>
     <p class="auc-sub rv">How it works</p>
     <ol class="auc-steps rv" aria-label="The auction buyer's path">
-      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="as-n">01</span><b>Win the bid</b><small>Buy below market value.</small></li>
-      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="as-n">02</span><b>Pay the balance</b><small>Within the period set in the POS.</small></li>
-      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span class="as-n">03</span><b>Title transfer</b><small>The title moves to your name.</small></li>
-      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg></span><span class="as-n">04</span><b>Refinance</b><small>The bank revalues it. The difference can become cash.</small></li>
+      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="as-n">01</span><b>Win the bid</b><small>Buy for less than the market price.</small></li>
+      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="as-n">02</span><b>Pay the balance</b><small>Within the time set in the POS (the auction's conditions of sale).</small></li>
+      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span class="as-n">03</span><b>Title transfer</b><small>The title is put in your name.</small></li>
+      <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg></span><span class="as-n">04</span><b>Refinance</b><small>The bank values the home again. The difference can become cash.</small></li>
     </ol>
     <div class="auc cut rv">
-      <div class="auc-head"><p class="auc-k"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg>Work out your auction home equity</p><p>Enter 3 numbers. The result updates as you type.</p></div>
+      <div class="auc-head"><p class="auc-k"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg>Work out your auction home equity</p><p>Fill in just 3 numbers. The result shows straight away.</p></div>
       <form class="form auc-in" novalidate onsubmit="return false">
           <div class="field"><div class="lab"><label for="au-buy"><span class="fn" aria-hidden="true">1</span>Auction price paid</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="au-buy" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="340000"></div>
             <input type="range" min="50000" max="3000000" step="10000" value="340000" tabindex="-1" aria-hidden="true">
-            <p class="hint">The price you won the bid at.</p></div>
+            <p class="hint">What you paid when you won the bid.</p></div>
           <div class="field"><div class="lab"><label for="au-val"><span class="fn" aria-hidden="true">2</span>Estimated bank value</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="au-val" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="500000"></div>
             <input type="range" min="50000" max="3000000" step="10000" value="500000" tabindex="-1" aria-hidden="true">
-            <p class="hint">Today's value of the home. Not sure? Sarah can help check.</p></div>
+            <p class="hint">What a bank might value the home at today. Not sure? Sarah can help check.</p></div>
           <div class="field"><div class="lab"><label for="au-bal"><span class="fn" aria-hidden="true">3</span>Loan balance</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="au-bal" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="300000"></div>
             <input type="range" min="0" max="2000000" step="5000" value="300000" tabindex="-1" aria-hidden="true">
-            <p class="hint">What you still owe on this home. Enter 0 if you paid in cash.</p></div>
+            <p class="hint">How much you still owe on this home. Put 0 if you paid in cash.</p></div>
       </form>
       <div class="board auc-out">
         <div class="au-top"><p class="b-label">Estimated result</p><span class="au-badge" id="au-disc"></span></div>
         <div class="au-row"><span>Price paid</span><b id="au-o-buy">RM0</b></div><div class="track"><i class="k" id="au-bar-buy"></i></div>
         <div class="au-row"><span>Bank value</span><b id="au-o-val">RM0</b></div><div class="track"><i class="g" id="au-bar-val"></i></div>
         <div class="au-row"><span>New loan (80% of bank value)</span><b id="au-o-loan">RM0</b></div>
-        <div class="track"><i class="k" id="au-seg-bal"></i><i id="au-seg-cost"></i><i class="c" id="au-seg-cash"></i></div>
-        <ul class="legend"><li style="--c:#7d8da5">Settle the balance</li><li style="--c:#ff5a66">Costs</li><li style="--c:#34d399">Cash to you</li></ul>
+        <div class="track"><i class="k" id="au-seg-bal"></i><i class="c" id="au-seg-cash"></i></div>
+        <ul class="legend"><li style="--c:#7d8da5">Settle the balance</li><li style="--c:#34d399">Cash to you</li></ul>
         <dl class="stats">
           <div><dt>Home equity<small>Bank value minus loan balance</small></dt><dd id="au-eq">-</dd></div>
-          <div><dt>Estimated cash<small>New loan minus balance and costs</small></dt><dd id="au-cash">-</dd></div>
+          <div><dt>Estimated cash<small>New loan minus the loan balance</small></dt><dd id="au-cash">-</dd></div>
         </dl>
-        <p class="fine">A rough estimate before the bank's valuation, not a bank offer. Eligibility depends on your income (DSR).</p>
+        <p class="fine">A rough estimate before the bank values the home, not a bank offer. How much you qualify for depends on your income (DSR: how much of your pay already goes to debt repayments).</p>
         <div class="cta-row">
           <a class="btn btn-gold" id="au-go" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Continue in the calculator</a>
           <a class="btn btn-wa" id="au-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
         </div>
       </div>
     </div>
-    <p class="note auc-note rv"><svg aria-hidden="true"><use href="#i-info"/></svg><span>A bank valuation is not always the same as the market price, and each bank has its own rules on when it allows a refinance.</span></p>
+    <p class="note auc-note rv"><svg aria-hidden="true"><use href="#i-info"/></svg><span>The bank's value isn't always the same as the market price. Each bank also has its own rules on when an auction home can be refinanced.</span></p>
     <div class="cta-row auc-links rv">
       <a class="btn btn-ghost" href="https://proses.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Auction process guide A–Z</a>
       <a class="btn btn-ghost hl" href="https://client.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-villa"/></svg>See auction homes</a>
@@ -288,12 +284,12 @@
 <section class="sec" id="process" aria-labelledby="t6">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">05</span><h2 id="t6">How it works</h2><span class="line" aria-hidden="true"></span>
-      <p>Usually 1 to 3 months, depending on the bank and lawyer.</p></div>
+      <p>It usually takes 1 to 3 months, depending on the bank and lawyer. Here are the steps:</p></div>
     <ol class="steps">
-      <li class="rv"><span class="n">1</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</h3><p>Share your loan balance, rough home value and income. Sarah checks your eligibility first.</p></div></li>
-      <li class="rv"><span class="n">2</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-doc"/></svg>Send documents</h3><p>IC, income documents and your current loan statement. Full list below.</p></div></li>
-      <li class="rv"><span class="n">3</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-bank"/></svg>Valuation &amp; offer</h3><p>The bank values your home. Check the rate, tenure, lock-in and costs before you accept.</p></div></li>
-      <li class="rv"><span class="n">4</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-key"/></svg>Sign &amp; settle</h3><p>Sign at the lawyer. The new bank settles the old loan, and any cash balance is paid to you.</p></div></li>
+      <li class="rv"><span class="n">1</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</h3><p>Tell her your loan balance, rough home value and income. Sarah checks first whether you qualify.</p></div></li>
+      <li class="rv"><span class="n">2</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-doc"/></svg>Send documents</h3><p>IC, proof of income and your current loan statement. The full list is below.</p></div></li>
+      <li class="rv"><span class="n">3</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-bank"/></svg>Valuation &amp; offer</h3><p>The bank sends a valuer to value your home, then gives you a letter of offer. Read the rate, loan length, lock-in and costs before you say yes.</p></div></li>
+      <li class="rv"><span class="n">4</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-key"/></svg>Sign &amp; settle</h3><p>Sign the papers at the lawyer's office. The new bank pays off the old loan, and any cash left over is paid to you.</p></div></li>
     </ol>
     <details class="doc-more rv"><summary class="btn btn-ghost">Document checklist</summary>
     <div class="docs cut">
@@ -320,7 +316,7 @@
         <li><label><input type="checkbox" data-id="s6"><span>Current housing loan statement (last 12 months)</span></label></li>
         <li><label><input type="checkbox" data-id="s7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
       </ul></div>
-      <p class="fine">Each bank may ask for more documents.</p>
+      <p class="fine">Some banks ask for other documents too. Sarah will let you know.</p>
     </div>
     </details>
   </div>
@@ -330,11 +326,11 @@
   <div class="wrap">
     <div class="sec-head rv"><span class="n">06</span><h2 id="t8">Questions</h2><span class="line" aria-hidden="true"></span></div>
     <div class="faq rv">
-      <details><summary>How much cash can I take out?</summary><div class="a"><p>It depends on the bank's valuation, the margin of finance, your loan balance and your income eligibility (DSR: monthly debt commitments divided by net income).</p></div></details>
-      <details><summary>Can I refinance during the lock-in period?</summary><div class="a"><p>Yes, but the old bank charges a penalty. Add it to the costs in the calculator to see if it is still worth it.</p></div></details>
-      <details><summary>I have late payments in CCRIS. Can I still apply?</summary><div class="a"><p>It depends on the bank and the record. Recent months' payments matter most. Sarah can suggest a suitable bank.</p></div></details>
-      <details><summary>Can I switch to Islamic financing?</summary><div class="a"><p>Yes. Refinancing is a chance to switch from conventional to Islamic, or to a flexi loan.</p></div></details>
-      <details><summary>Does talking to Sarah commit me to anything?</summary><div class="a"><p>No. You decide after you see the bank's offer.</p></div></details>
+      <details><summary>How much cash can I take out?</summary><div class="a"><p>It comes down to 4 things: the bank's value of your home, the margin (how much of that value the bank will lend), your loan balance, and your income (DSR: how much of your take-home pay already goes to debt repayments each month).</p></div></details>
+      <details><summary>Can I refinance during the lock-in period?</summary><div class="a"><p>Yes, but the old bank will charge a lock-in penalty. Sarah can work out whether the refinance is still worth it after that penalty.</p></div></details>
+      <details><summary>I have late payments in CCRIS. Can I still apply?</summary><div class="a"><p>It depends on the bank and the record. Banks look hardest at your last few months of payments. Sarah can suggest a bank that suits you better.</p></div></details>
+      <details><summary>Can I switch to Islamic financing?</summary><div class="a"><p>Yes. A refinance is the best time to switch from a conventional loan to Islamic, or to a flexi loan (you can pay in extra and take it back out when you need it).</p></div></details>
+      <details><summary>Does talking to Sarah commit me to anything?</summary><div class="a"><p>No. Talking to Sarah doesn't tie you to anything. You decide for yourself after you see the bank's offer.</p></div></details>
     </div>
   </div>
 </section>
@@ -347,15 +343,15 @@
       <div>
         <p class="who">Sarah · Team Mortgage Jay</p>
         <h2 id="t9">Talk to Sarah</h2>
-        <p>Send a message with the reference code. Sarah follows up: she checks your numbers, explains your options and compares bank offers.</p>
+        <p>Just send a message, the reference code is already in it. Sarah checks your numbers, explains your options in plain words and compares bank offers for you.</p>
         <p class="phone"><a href="tel:+60108380535">010-838 0535</a></p>
-        <p class="prep-k">Have these 3 ready:</p>
+        <p class="prep-k">Have these 3 things ready:</p>
         <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Loan balance</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Rough home value</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly income</li></ul>
         <div class="cta-row">
           <a class="btn btn-wa glow" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
           <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate first</a>
         </div>
-        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Nothing is sent until you press Send. Please keep the reference code JAY-WEB-RF in your message.</span></p>
+        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Nothing is sent until you tap Send. Please keep the reference code JAY-WEB-RF in your message.</span></p>
       </div>
     </div>
   </div>
@@ -376,6 +372,6 @@
   <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate</a>
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="../assets/refi.js?v=20261204e" defer></script>
+<script src="../assets/refi.js?v=20261204g" defer></script>
 </body>
 </html>
