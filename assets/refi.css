@@ -371,16 +371,6 @@ h1,h2,h3{margin:0}
 /* 6 cost row icons */
 .ledger dt{display:flex;align-items:center;gap:10px}
 .ledger .li{width:22px;height:22px;flex:none;color:var(--gold-ink)}
-/* 7 auction equity diagram */
-.eqd{margin:0 0 6px;padding:20px 20px 14px;background:var(--surface);border:1px solid var(--line-gold);max-width:760px}
-.eq-row{display:grid;gap:6px;margin-bottom:12px}
-@media(min-width:720px){.eq-row{grid-template-columns:240px 1fr;align-items:center;gap:16px}}
-.eq-row>span:first-child{font:700 1rem/1.2 var(--f-display);letter-spacing:.05em;text-transform:uppercase}
-.eq-t{position:relative;display:block;height:14px;background:rgba(163,179,201,.1)}
-.eq-t i{position:absolute;top:0;bottom:0;left:var(--x,0);width:var(--w);background:linear-gradient(90deg,#7d8da5,#a7b6cb)}
-.eq-t i.g{background:linear-gradient(90deg,#c9992f,#f3d778)}
-.eq-t i.c{background:#34d399;box-shadow:0 0 14px rgba(52,211,153,.55)}
-.eqd figcaption{font:500 .66rem/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 /* 8 step icons */
 .steps h3{display:flex;align-items:center;gap:8px}
 .steps .si{width:20px;height:20px;flex:none;color:var(--gold-ink)}
@@ -398,30 +388,45 @@ h1,h2,h3{margin:0}
 @keyframes waglow{50%{box-shadow:0 0 0 2px rgba(52,211,153,.35),0 0 26px rgba(39,184,102,.75)}}
 @media (prefers-reduced-motion:reduce){.btn-wa.glow::before{animation:none}}
 
-/* section 04, auction buyers: 10 improvements (4/12/2026) */
-.auc-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:au}
-@media(min-width:720px){.auc-steps{grid-template-columns:repeat(4,1fr)}}
-.auc-steps li{position:relative;display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface);border:1px solid var(--line);font:700 1rem/1.15 var(--f-display);letter-spacing:.04em;text-transform:uppercase;counter-increment:au}
-.auc-steps li::before{content:counter(au);font:500 .66rem/1 var(--f-mono);color:var(--dim)}
-.auc-steps .ic{width:22px;height:22px;flex:none;color:var(--gold-ink)}
-.auc-steps li:last-child{border-color:#34d399;background:linear-gradient(150deg,rgba(52,211,153,.16),var(--surface) 70%);box-shadow:0 0 18px rgba(52,211,153,.18)}
-.auc-steps li:last-child .ic{color:#34d399}
+/* section 04 v2, auction buyers: steps with explanations, calculator with a full-width head (4/12/2026) */
+.auc-sub{margin:0 0 12px;font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.auc-steps{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:10px}
+@media(min-width:600px){.auc-steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.auc-steps{grid-template-columns:repeat(4,1fr);gap:16px}}
+.auc-steps li{position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:14px;row-gap:3px;align-content:center;padding:16px 16px 16px 14px;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line)}
+.as-i{grid-row:1/3;align-self:center;display:grid;place-items:center;width:46px;height:46px;color:var(--gold-ink);background:rgba(215,179,92,.08);border:1px solid var(--line-gold);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.as-i .ic{width:22px;height:22px}
+.as-n{position:absolute;top:9px;right:11px;font:500 .64rem/1 var(--f-mono);letter-spacing:.1em;color:var(--dim)}
+.auc-steps b{align-self:end;padding-right:18px;font:800 1.15rem/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.auc-steps small{align-self:start;font-size:.86rem;line-height:1.4;color:var(--muted)}
+.auc-steps li:last-child{border-color:rgba(52,211,153,.55);background:linear-gradient(150deg,rgba(52,211,153,.14),var(--surface) 70%);box-shadow:0 0 22px rgba(52,211,153,.14)}
+.auc-steps li:last-child .as-i{color:#34d399;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.55)}
+@media(min-width:1000px){.auc-steps li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;z-index:1;width:10px;height:12px;margin-top:-6px;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}}
 .auc{display:grid;background:var(--surface);border:1px solid var(--line-gold)}
-@media(min-width:900px){.auc{grid-template-columns:1fr 1.05fr}}
-.auc-in{padding:22px 20px;display:grid;gap:16px;align-content:start}
-.auc-k{display:flex;align-items:center;gap:10px;margin:0;font:800 1.3rem/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
+.auc-head{padding:22px 20px 0}
+.auc-head p:last-child{margin:6px 0 0;font-size:.93rem;color:var(--muted)}
+.auc-k{display:flex;align-items:center;gap:10px;margin:0;font:800 clamp(1.35rem,4.4vw,1.7rem)/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
 .auc-k .ic{width:26px;height:26px;flex:none}
+.form.auc-in{grid-template-columns:1fr;align-content:start}
+.fn{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;vertical-align:-3px;font:800 .82rem/1 var(--f-display);color:#0b1730;background:var(--gold)}
+@media(min-width:900px){
+  .auc{grid-template-columns:1fr 1.1fr;grid-template-areas:"head head" "in out"}
+  .auc-head{grid-area:head;padding:24px 26px 20px;border-bottom:1px solid var(--line)}
+  .form.auc-in{grid-area:in}
+  .auc-out{grid-area:out}
+}
 .auc-out{display:flex;flex-direction:column}
-.au-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:500 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#a7b6cb}
-.au-row b{font:700 1.2rem/1 var(--f-display);letter-spacing:.04em;color:#edf2fa;font-variant-numeric:tabular-nums}
+.au-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:4px}
+.au-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font:500 .7rem/1.25 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#a7b6cb}
+.au-row b{flex:none;font:700 1.2rem/1 var(--f-display);letter-spacing:.04em;color:#edf2fa;font-variant-numeric:tabular-nums}
 .auc-out .track{height:12px}
-.disc{align-self:flex-start;padding:6px 11px;font:700 .95rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#062a1c;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.45);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.disc{padding:6px 11px;font:700 .95rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#062a1c;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.45);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
 .disc.none{color:#edf2fa;background:#4a5568;box-shadow:none}
-.auc-out .stats dd{font-size:1.6rem}
+.auc-out .stats dt small{display:block;margin-top:4px;font:400 .72rem/1.35 var(--f-body);letter-spacing:0;text-transform:none;color:#7d8da5}
+.auc-out .stats dd{font-size:1.65rem}
 .auc-out .stats dd.pos{color:#34d399;text-shadow:0 0 16px rgba(52,211,153,.45)}
-.auc-out .fine{margin:10px 0 14px}
+.auc-out .fine{margin:12px 0 16px}
 .auc-out .cta-row{margin-top:auto}
-.auc-note{max-width:none;margin:16px 0 18px;padding:12px 14px;background:var(--surface);border-left:3px solid var(--gold)}
+.auc-note{max-width:none;margin:18px 0;padding:12px 14px;background:var(--surface);border-left:3px solid var(--gold)}
 .auc-links .ic{width:20px;height:20px}
 .auc-links .btn.hl{--bd:var(--gold);color:var(--gold-ink)}
-.form.auc-in{grid-template-columns:1fr}
