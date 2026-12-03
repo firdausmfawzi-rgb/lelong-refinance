@@ -234,17 +234,45 @@
 <section class="sec" id="lelong" aria-labelledby="t5">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">04</span><h2 id="t5">Beli rumah lelong?</h2><span class="line" aria-hidden="true"></span>
-      <p>Selepas pindah milik selesai, bank boleh menilai semula rumah pada nilai semasa. Jika nilainya lebih tinggi daripada harga beli, sebahagian modal boleh dikeluarkan semula.</p></div>
-    <figure class="eqd cut rv">
-      <div class="eq-row"><span>Harga beli lelong</span><span class="eq-t"><i style="--w:68%"></i></span></div>
-      <div class="eq-row"><span>Nilai penilaian bank</span><span class="eq-t"><i class="g" style="--w:100%"></i></span></div>
-      <div class="eq-row"><span>Beza: modal yang boleh dikeluarkan</span><span class="eq-t"><i class="c" style="--w:32%;--x:68%"></i></span></div>
-      <figcaption>Ilustrasi sahaja, bukan angka sebenar.</figcaption>
-    </figure>
-    <p class="caveat rv">Nilai penilaian bank tidak semestinya sama dengan harga pasaran. Kira dahulu dengan tab <a href="#kalkulator" data-tab="tab-b">Keluarkan tunai</a>.</p>
-    <div class="cta-row rv">
-      <a class="btn btn-ghost" href="https://proses.lelongbidgroup.com/">Panduan proses lelong A–Z</a>
-      <a class="btn btn-ghost" href="https://client.lelongbidgroup.com/">Lihat senarai rumah lelong</a>
+      <p>Selepas pindah milik, bank boleh menilai semula rumah pada nilai semasa. Jika nilainya lebih tinggi daripada harga beli, sebahagian modal boleh dikeluarkan semula.</p></div>
+    <ol class="auc-steps rv" aria-label="Perjalanan pembeli lelong"><li><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg><span>Menang bida</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Bayar baki harga</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Pindah milik</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg><span>Refinance</span></li></ol>
+    <div class="auc cut rv">
+      <form class="form auc-in" novalidate onsubmit="return false">
+        <p class="auc-k"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg>Kira ekuiti rumah lelong anda</p>
+          <div class="field"><div class="lab"><label for="au-buy">Harga beli lelong</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-buy" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="340000"></div>
+            <input type="range" min="50000" max="3000000" step="10000" value="340000" tabindex="-1" aria-hidden="true"></div>
+          <div class="field"><div class="lab"><label for="au-val">Anggaran nilai bank</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-val" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="500000"></div>
+            <input type="range" min="50000" max="3000000" step="10000" value="500000" tabindex="-1" aria-hidden="true">
+            <p class="hint">Tanya Sarah jika belum tahu nilai semasa.</p></div>
+          <div class="field"><div class="lab"><label for="au-bal">Baki pinjaman</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-bal" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="300000"></div>
+            <input type="range" min="0" max="2000000" step="5000" value="300000" tabindex="-1" aria-hidden="true">
+            <p class="hint">Isi 0 jika anda beli secara tunai.</p></div>
+      </form>
+      <div class="board auc-out">
+        <span class="disc" id="au-disc"></span>
+        <div class="au-row"><span>Harga beli</span><b id="au-o-buy">RM0</b></div><div class="track"><i class="k" id="au-bar-buy"></i></div>
+        <div class="au-row"><span>Nilai bank</span><b id="au-o-val">RM0</b></div><div class="track"><i class="g" id="au-bar-val"></i></div>
+        <div class="au-row"><span>Pinjaman baharu (80%)</span><b id="au-o-loan">RM0</b></div>
+        <div class="track"><i class="k" id="au-seg-bal"></i><i id="au-seg-cost"></i><i class="c" id="au-seg-cash"></i></div>
+        <ul class="legend"><li style="--c:#7d8da5">Selesaikan baki</li><li style="--c:#ff5a66">Kos</li><li style="--c:#34d399">Tunai kepada anda</li></ul>
+        <dl class="stats">
+          <div><dt>Ekuiti rumah</dt><dd id="au-eq">-</dd></div>
+          <div><dt>Anggaran tunai</dt><dd id="au-cash">-</dd></div>
+        </dl>
+        <p class="fine">Andaian margin 80% daripada nilai bank, tolak baki pinjaman dan kos anggaran. Bukan tawaran bank.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" id="au-go" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Teruskan di kalkulator</a>
+          <a class="btn btn-wa" id="au-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+        </div>
+      </div>
+    </div>
+    <p class="note auc-note rv"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Nilai penilaian bank tidak semestinya sama dengan harga pasaran, dan setiap bank ada polisi sendiri tentang bila refinance dibenarkan.</span></p>
+    <div class="cta-row auc-links rv">
+      <a class="btn btn-ghost" href="https://proses.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Panduan proses lelong A–Z</a>
+      <a class="btn btn-ghost hl" href="https://client.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-villa"/></svg>Lihat senarai rumah lelong</a>
     </div>
   </div>
 </section>

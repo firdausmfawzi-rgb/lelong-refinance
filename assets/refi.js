@@ -29,6 +29,8 @@
       msgSave: 'Salam Sarah, saya dah kira refinance di refinance.lelongbidgroup.com:\n- Baki pinjaman: {b}\n- Kadar sekarang: {r1}%, baki {n1} tahun\n- Kadar sasaran: {r2}%, {n2} tahun\n- Anggaran beza ansuran: {d}/bulan\nBoleh bantu semak? Kod: ' + CODE,
       msgCash: 'Salam Sarah, saya nak semak refinance untuk keluarkan tunai (kiraan di refinance.lelongbidgroup.com):\n- Nilai rumah: {mv}\n- Baki pinjaman: {b}\n- Margin: {m}%\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       done: '{a} daripada {b} siap',
+      disc: '{p}% bawah nilai bank', noDisc: 'Tiada diskaun',
+      msgAuc: 'Salam Sarah, saya beli rumah lelong dan nak semak refinance (kiraan di refinance.lelongbidgroup.com):\n- Harga beli: {b}\n- Anggaran nilai bank: {v}\n- Baki pinjaman: {l}\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       typed: ['semak kadar, tempoh & kos dahulu', 'kira ansuran baharu dalam 30 saat', 'tahu bila refinance tak berbaloi', 'bincang dengan Sarah, tiada komitmen']
     },
     en: {
@@ -45,6 +47,8 @@
       msgSave: 'Hi Sarah, I did a refinance calculation on refinance.lelongbidgroup.com:\n- Loan balance: {b}\n- Current rate: {r1}%, {n1} years left\n- Target rate: {r2}%, {n2} years\n- Estimated difference: {d}/month\nCould you help me check? Code: ' + CODE,
       msgCash: 'Hi Sarah, I\'d like to check a cash-out refinance (calculated on refinance.lelongbidgroup.com):\n- House value: {mv}\n- Loan balance: {b}\n- Margin: {m}%\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       done: '{a} of {b} done',
+      disc: '{p}% below bank value', noDisc: 'No discount',
+      msgAuc: 'Hi Sarah, I bought an auction home and would like to check a refinance (calculated on refinance.lelongbidgroup.com):\n- Price paid: {b}\n- Estimated bank value: {v}\n- Loan balance: {l}\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       typed: ['check the rate, tenure & costs first', 'work out a new instalment in 30 seconds', 'know when refinancing is not worth it', 'talk to Sarah, no commitment']
     }
   }[LANG];
@@ -220,6 +224,43 @@
   Array.prototype.forEach.call(D.querySelectorAll('a[data-tab]'), function (a) {
     a.addEventListener('click', function () { var b = $(a.getAttribute('data-tab')); if (b && pickCalc) pickCalc(b); });
   });
+
+  /* ---------------------------------------------------------------- auction equity (section 04) */
+  if ($('au-buy')) (function () {
+    var F = {};
+    ['buy', 'val', 'bal'].forEach(function (k) {
+      var n = $('au-' + k), r = n.closest('.field').querySelector('input[type=range]');
+      F[k] = n;
+      n.addEventListener('input', function () { r.value = n.value; calc(); });
+      n.addEventListener('change', function () {
+        var x = Math.min(+n.max, Math.max(+n.min, parseFloat(n.value) || 0)); n.value = x; r.value = x; calc();
+      });
+      r.addEventListener('input', function () { n.value = r.value; calc(); });
+    });
+    function v(k) { var x = parseFloat(F[k].value); return isNaN(x) ? 0 : x; }
+    function w(id, x) { $(id).style.width = x.toFixed(1) + '%'; }
+    function calc() {
+      var B = v('buy'), V = v('val'), L = v('bal'), loan = V * 0.8, c = estCost(loan), cash = loan - L - c, mx = Math.max(B, V) || 1;
+      $('au-o-buy').textContent = rm(B); $('au-o-val').textContent = rm(V); $('au-o-loan').textContent = rm(loan);
+      w('au-bar-buy', B / mx * 100); w('au-bar-val', V / mx * 100);
+      var tot = Math.max(loan, L + c) || 1;
+      w('au-seg-bal', Math.min(L, tot) / tot * 100);
+      w('au-seg-cost', Math.min(c, Math.max(0, tot - L)) / tot * 100);
+      w('au-seg-cash', Math.max(0, cash) / tot * 100);
+      var d = V > 0 ? Math.round((V - B) / V * 100) : 0, db = $('au-disc');
+      db.textContent = d > 0 ? fill(T.disc, { p: d }) : T.noDisc; db.className = d > 0 ? 'disc' : 'disc none';
+      tween($('au-eq'), Math.max(0, V - L), rm);
+      tween($('au-cash'), Math.max(0, cash), rm); $('au-cash').className = cash > 0 ? 'pos' : 'neg';
+      $('au-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgAuc, { b: rm(B), v: rm(V), l: rm(L), c: rm(Math.max(0, cash)) }));
+    }
+    calc();
+    // carry the numbers into the cash-out calculator
+    $('au-go').addEventListener('click', function () {
+      var P = panels['pan-b']; if (!P) return;
+      P.f.mv.set(Math.min(3e6, Math.max(1e5, v('val')))); P.f.bal.set(Math.min(2e6, v('bal'))); if (P.f.m) P.f.m.set(80);
+      P.calc(); if (pickCalc) pickCalc($('tab-b'));
+    });
+  })();
 
   // home value presets: fill the field and recalculate
   Array.prototype.forEach.call(D.querySelectorAll('.presets button[data-v]'), function (b) {

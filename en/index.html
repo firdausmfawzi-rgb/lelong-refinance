@@ -234,17 +234,45 @@
 <section class="sec" id="auction" aria-labelledby="t5">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">04</span><h2 id="t5">Bought at auction?</h2><span class="line" aria-hidden="true"></span>
-      <p>Once the title transfer is done, a bank can value the home again at today's value. If that is higher than what you paid, part of your capital can come back out.</p></div>
-    <figure class="eqd cut rv">
-      <div class="eq-row"><span>Auction price paid</span><span class="eq-t"><i style="--w:68%"></i></span></div>
-      <div class="eq-row"><span>Bank valuation</span><span class="eq-t"><i class="g" style="--w:100%"></i></span></div>
-      <div class="eq-row"><span>Difference: capital you may take out</span><span class="eq-t"><i class="c" style="--w:32%;--x:68%"></i></span></div>
-      <figcaption>Illustration only, not real figures.</figcaption>
-    </figure>
-    <p class="caveat rv">A bank valuation is not always the same as the market price. Work it out first on the <a href="#calculator" data-tab="tab-b">Cash out</a> tab.</p>
-    <div class="cta-row rv">
-      <a class="btn btn-ghost" href="https://proses.lelongbidgroup.com/">Auction process guide A–Z</a>
-      <a class="btn btn-ghost" href="https://client.lelongbidgroup.com/">See auction homes</a>
+      <p>After the title transfer, a bank can value the home again at today's value. If that is higher than what you paid, part of your capital can come back out.</p></div>
+    <ol class="auc-steps rv" aria-label="The auction buyer's path"><li><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg><span>Win the bid</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Pay the balance</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Title transfer</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg><span>Refinance</span></li></ol>
+    <div class="auc cut rv">
+      <form class="form auc-in" novalidate onsubmit="return false">
+        <p class="auc-k"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg>Work out your auction home equity</p>
+          <div class="field"><div class="lab"><label for="au-buy">Auction price paid</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-buy" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="340000"></div>
+            <input type="range" min="50000" max="3000000" step="10000" value="340000" tabindex="-1" aria-hidden="true"></div>
+          <div class="field"><div class="lab"><label for="au-val">Estimated bank value</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-val" type="number" inputmode="numeric" min="50000" max="3000000" step="10000" value="500000"></div>
+            <input type="range" min="50000" max="3000000" step="10000" value="500000" tabindex="-1" aria-hidden="true">
+            <p class="hint">Ask Sarah if you do not know today's value.</p></div>
+          <div class="field"><div class="lab"><label for="au-bal">Loan balance</label></div>
+            <div class="in"><span aria-hidden="true">RM</span><input id="au-bal" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="300000"></div>
+            <input type="range" min="0" max="2000000" step="5000" value="300000" tabindex="-1" aria-hidden="true">
+            <p class="hint">Enter 0 if you paid in cash.</p></div>
+      </form>
+      <div class="board auc-out">
+        <span class="disc" id="au-disc"></span>
+        <div class="au-row"><span>Price paid</span><b id="au-o-buy">RM0</b></div><div class="track"><i class="k" id="au-bar-buy"></i></div>
+        <div class="au-row"><span>Bank value</span><b id="au-o-val">RM0</b></div><div class="track"><i class="g" id="au-bar-val"></i></div>
+        <div class="au-row"><span>New loan (80%)</span><b id="au-o-loan">RM0</b></div>
+        <div class="track"><i class="k" id="au-seg-bal"></i><i id="au-seg-cost"></i><i class="c" id="au-seg-cash"></i></div>
+        <ul class="legend"><li style="--c:#7d8da5">Settle the balance</li><li style="--c:#ff5a66">Costs</li><li style="--c:#34d399">Cash to you</li></ul>
+        <dl class="stats">
+          <div><dt>Home equity</dt><dd id="au-eq">-</dd></div>
+          <div><dt>Estimated cash</dt><dd id="au-cash">-</dd></div>
+        </dl>
+        <p class="fine">Assumes an 80% margin of the bank value, less your loan balance and estimated costs. Not a bank offer.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" id="au-go" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Continue in the calculator</a>
+          <a class="btn btn-wa" id="au-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+        </div>
+      </div>
+    </div>
+    <p class="note auc-note rv"><svg aria-hidden="true"><use href="#i-info"/></svg><span>A bank valuation is not always the same as the market price, and each bank has its own rules on when it allows a refinance.</span></p>
+    <div class="cta-row auc-links rv">
+      <a class="btn btn-ghost" href="https://proses.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Auction process guide A–Z</a>
+      <a class="btn btn-ghost hl" href="https://client.lelongbidgroup.com/"><svg class="ic" aria-hidden="true"><use href="#i-villa"/></svg>See auction homes</a>
     </div>
   </div>
 </section>
