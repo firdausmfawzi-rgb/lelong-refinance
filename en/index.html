@@ -60,7 +60,7 @@
       <p class="lead">Pay less each month or cash out.</p>
       <p class="sub">Work out your numbers in 30 seconds. Sarah from Team Mortgage Jay checks them with the banks for you, with no commitment.</p>
       <ul class="factors">
-        <li><a href="#calculator"><span>01</span><b>Save</b><small>A lower monthly instalment</small></a></li>
+        <li><a href="#calculator" data-tab="tab-a"><span>01</span><b>Save</b><small>A lower monthly instalment</small></a></li>
         <li><a href="#calculator" data-tab="tab-b"><span>02</span><b>Cash</b><small>Take out your home equity</small></a></li>
         <li><a href="#costs"><span>03</span><b>Costs</b><small>When they pay back</small></a></li>
       </ul>
@@ -102,11 +102,11 @@
       <p>The starting numbers are examples. Put in your own.</p></div>
     <div class="calc cut rv">
       <div class="tabs" role="tablist" aria-label="Type of calculation" id="calc-tabs">
-        <button class="tab" role="tab" type="button" id="tab-a" aria-selected="true" aria-controls="pan-a">Lower instalment</button>
-        <button class="tab" role="tab" type="button" id="tab-b" aria-selected="false" aria-controls="pan-b" tabindex="-1">Take out cash</button>
+        <button class="tab" role="tab" type="button" id="tab-a" aria-selected="false" aria-controls="pan-a" tabindex="-1">Lower instalment</button>
+        <button class="tab" role="tab" type="button" id="tab-b" aria-selected="true" aria-controls="pan-b">Take out cash</button>
       </div>
 
-      <div class="pan" role="tabpanel" id="pan-a" aria-labelledby="tab-a" data-mode="save">
+      <div class="pan" role="tabpanel" id="pan-a" aria-labelledby="tab-a" data-mode="save" hidden>
         <form class="form" novalidate onsubmit="return false">
           <div class="field" data-k="bal"><div class="lab"><label for="a-in-bal">Current loan balance</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="a-in-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></div>
@@ -145,7 +145,7 @@
         </div>
       </div>
 
-      <div class="pan" role="tabpanel" id="pan-b" aria-labelledby="tab-b" data-mode="cash" hidden>
+      <div class="pan" role="tabpanel" id="pan-b" aria-labelledby="tab-b" data-mode="cash">
         <form class="form" novalidate onsubmit="return false">
           <div class="field" data-k="mv"><div class="lab"><label for="b-in-mv">Market value of the house</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="b-in-mv" type="number" inputmode="numeric" min="100000" max="3000000" step="10000" value="500000"></div>

@@ -60,7 +60,7 @@
       <p class="lead">Jimat ansuran atau keluarkan tunai.</p>
       <p class="sub">Kira angka anda dalam 30 saat. Sarah dari Team Mortgage Jay semak dengan bank untuk anda, tanpa komitmen.</p>
       <ul class="factors">
-        <li><a href="#kalkulator"><span>01</span><b>Jimat</b><small>Ansuran bulanan lebih rendah</small></a></li>
+        <li><a href="#kalkulator" data-tab="tab-a"><span>01</span><b>Jimat</b><small>Ansuran bulanan lebih rendah</small></a></li>
         <li><a href="#kalkulator" data-tab="tab-b"><span>02</span><b>Tunai</b><small>Keluarkan ekuiti rumah</small></a></li>
         <li><a href="#kos"><span>03</span><b>Kos</b><small>Tahu bila kos pulang</small></a></li>
       </ul>
@@ -102,11 +102,11 @@
       <p>Angka awal ialah contoh. Masukkan angka anda sendiri.</p></div>
     <div class="calc cut rv">
       <div class="tabs" role="tablist" aria-label="Jenis kiraan" id="calc-tabs">
-        <button class="tab" role="tab" type="button" id="tab-a" aria-selected="true" aria-controls="pan-a">Jimat ansuran</button>
-        <button class="tab" role="tab" type="button" id="tab-b" aria-selected="false" aria-controls="pan-b" tabindex="-1">Keluarkan tunai</button>
+        <button class="tab" role="tab" type="button" id="tab-a" aria-selected="false" aria-controls="pan-a" tabindex="-1">Jimat ansuran</button>
+        <button class="tab" role="tab" type="button" id="tab-b" aria-selected="true" aria-controls="pan-b">Keluarkan tunai</button>
       </div>
 
-      <div class="pan" role="tabpanel" id="pan-a" aria-labelledby="tab-a" data-mode="save">
+      <div class="pan" role="tabpanel" id="pan-a" aria-labelledby="tab-a" data-mode="save" hidden>
         <form class="form" novalidate onsubmit="return false">
           <div class="field" data-k="bal"><div class="lab"><label for="a-in-bal">Baki pinjaman sekarang</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="a-in-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></div>
@@ -145,7 +145,7 @@
         </div>
       </div>
 
-      <div class="pan" role="tabpanel" id="pan-b" aria-labelledby="tab-b" data-mode="cash" hidden>
+      <div class="pan" role="tabpanel" id="pan-b" aria-labelledby="tab-b" data-mode="cash">
         <form class="form" novalidate onsubmit="return false">
           <div class="field" data-k="mv"><div class="lab"><label for="b-in-mv">Nilai pasaran rumah</label></div>
             <div class="in"><span aria-hidden="true">RM</span><input id="b-in-mv" type="number" inputmode="numeric" min="100000" max="3000000" step="10000" value="500000"></div>
