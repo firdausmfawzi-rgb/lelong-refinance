@@ -192,6 +192,13 @@
       el('seg-cost').style.width = (Math.min(c, Math.max(0, tot - Bc)) / tot * 100).toFixed(1) + '%';
       el('seg-cash').style.width = (Math.max(0, cash) / tot * 100).toFixed(1) + '%';
       peek(el, null, rm(Math.max(0, cash)), cash > 0 ? 'gold' : 'neg');
+      // hero equity card follows the cash calculator
+      var mc = $('m-cash');
+      if (mc) {
+        $('m-mv').textContent = rm(MV); $('m-bal').textContent = rm(Bc); mc.textContent = rm(Math.max(0, cash));
+        $('m-bar-bal').style.setProperty('--w', (MV ? Math.min(100, Bc / MV * 100) : 0).toFixed(1) + '%');
+      }
+      Array.prototype.forEach.call(D.querySelectorAll('.presets button[data-v]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === MV); });
       verdict.className = cash > 0 ? 'verdict ok' : 'verdict bad';
       verdict.textContent = cash > 0 ? T.cashOk : T.noCash;
       wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgCash, {
@@ -212,6 +219,15 @@
   // links like "Keluarkan tunai" in section 05 open the matching calculator tab
   Array.prototype.forEach.call(D.querySelectorAll('a[data-tab]'), function (a) {
     a.addEventListener('click', function () { var b = $(a.getAttribute('data-tab')); if (b && pickCalc) pickCalc(b); });
+  });
+
+  // home value presets: fill the field and recalculate
+  Array.prototype.forEach.call(D.querySelectorAll('.presets button[data-v]'), function (b) {
+    b.addEventListener('click', function () {
+      var f = b.closest('.field'), n = f && f.querySelector('input[type=number]');
+      if (!n) return;
+      n.value = b.getAttribute('data-v'); n.dispatchEvent(new Event('change'));
+    });
   });
 
   /* ---------------------------------------------------------------- documents checklist */
