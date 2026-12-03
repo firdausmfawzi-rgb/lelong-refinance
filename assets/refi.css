@@ -321,3 +321,15 @@ h1,h2,h3{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* trimmed page (4/12/2026): fit cards, collapsible document list */
+.fit .card h3{margin-top:4px}
+.card.no{border-color:var(--red-line)}
+.card.no::before{background:#e11d2a}
+.ticks.x li::before{background:#e11d2a}
+.doc-more{margin-top:22px}
+.doc-more>summary{list-style:none;cursor:pointer}
+.doc-more>summary::-webkit-details-marker{display:none}
+.doc-more>summary::after{content:"+";margin-left:10px;font-weight:700}
+.doc-more[open]>summary::after{content:"\2212"}
+.doc-more[open]>summary{margin-bottom:16px}
